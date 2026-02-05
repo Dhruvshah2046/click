@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Truth</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fdf2f2;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container { text-align: center; width: 100%; }
+
+        h1 { color: #333; margin-bottom: 40px; }
+
+        /* This keeps them side-by-side initially */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            align-items: center;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+
+        #noBtn {
+            background-color: #555;
+            color: white;
+            /* Smooth gliding effect */
+            transition: all 0.3s ease-out;
+            z-index: 999;
+        }
+
+        #success { display: none; }
+        .emoji { font-size: 100px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="quiz">
+            <h1>Dhruv Is Your Bestest Friend!!!</h1>
+            <div class="btn-group">
+                <button id="yesBtn" onclick="celebrate()">Yes</button>
+                <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <div class="emoji">🥰</div>
+            <h1>YAY! ❤️</h1>
+            <p>Aww so u do really agree!🫠</p>
+        </div>
+    </div>
+
+    <script>
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // On the first move, we set position to absolute so it can fly anywhere
+            if (noBtn.style.position !== 'absolute') {
+                noBtn.style.position = 'absolute';
+            }
+
+            // Get random coordinates within the full window
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.body.style.backgroundColor = "#fff0f3";
+        }
+    </script>
+</body>
+</html>
